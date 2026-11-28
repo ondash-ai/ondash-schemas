@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **Workspace rules first:** this repo is part of the ONDASH multi-repo workspace. Read `/Users/monogab/Workspace/ondash/CLAUDE.md` before working here (open it yourself when the session was started inside this repo). It holds the cross-repo picture and the git rules: never commit, push or merge on `develop` or `main`; feature branches + pull requests only.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Overview
