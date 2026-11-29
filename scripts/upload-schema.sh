@@ -31,11 +31,24 @@ if [ ! -f "$TOPICS_FILE" ]; then
   exit 1
 fi
 
-# Find the .proto file in the version directory
-PROTO_FILE=$(find "$latest" -maxdepth 1 -name "*.proto" | head -1)
-if [ -z "$PROTO_FILE" ]; then
-  echo "Error: No .proto file found in $latest"
-  exit 1
+# Find the topic .proto in the version directory: events.proto when present
+# (other protos may be non-Kafka contracts, e.g. mail/v1/records.proto),
+# otherwise the only .proto
+if [ -f "$latest/events.proto" ]; then
+  PROTO_FILE="$latest/events.proto"
+else
+  protos=$(find "$latest" -maxdepth 1 -name "*.proto")
+  count=$(echo "$protos" | grep -c . || true)
+  if [ "$count" -eq 0 ]; then
+    echo "Error: No .proto file found in $latest"
+    exit 1
+  fi
+  if [ "$count" -gt 1 ]; then
+    echo "Error: Several .proto files in $latest and none is events.proto:"
+    echo "$protos"
+    exit 1
+  fi
+  PROTO_FILE="$protos"
 fi
 
 # Read topics from JSON array
